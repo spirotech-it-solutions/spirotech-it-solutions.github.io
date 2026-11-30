@@ -1,32 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 160" width="280" height="160">
   <defs>
-    <!-- Globe gradient -->
-    <radialGradient id="globeGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#0ea5e9"/>
-      <stop offset="60%" stop-color="#0369a1"/>
-      <stop offset="100%" stop-color="#022c43"/>
+    <!-- Globe dot gradient -->
+    <radialGradient id="dotGrad" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0e7490"/>
     </radialGradient>
     <!-- Arc gradient -->
     <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#06b6d4"/>
-      <stop offset="50%" stop-color="#0ea5e9"/>
-      <stop offset="100%" stop-color="#3b82f6"/>
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
     </linearGradient>
     <!-- Text gradient for SPIROTECH IT -->
     <linearGradient id="textGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="100%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0e7490"/>
     </linearGradient>
     <!-- Glow filter -->
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
       <feMerge>
         <feMergeNode in="coloredBlur"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
     <filter id="arcGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1.5" result="coloredBlur"/>
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
       <feMerge>
         <feMergeNode in="coloredBlur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -34,58 +35,76 @@
     </filter>
   </defs>
 
-  <!-- Globe Center -->
-  <circle cx="55" cy="60" r="32" fill="url(#globeGrad)" opacity="0.15"/>
-
-  <!-- Globe grid lines (longitudes) -->
-  <g stroke="#0ea5e9" stroke-width="0.5" opacity="0.3" filter="url(#glow)">
-    <ellipse cx="55" cy="60" rx="28" ry="2" />
-    <ellipse cx="55" cy="60" rx="24" ry="3" />
-    <ellipse cx="55" cy="60" rx="18" ry="4" />
-    <ellipse cx="55" cy="60" rx="10" ry="5" />
-    <!-- Longitude lines -->
-    <path d="M55 30 Q55 60 55 90" fill="none"/>
-    <path d="M42 35 Q55 60 68 85" fill="none"/>
-    <path d="M68 35 Q55 60 42 85" fill="none"/>
+  <!-- Globe: dot-matrix sphere (stippled 3D) -->
+  <g transform="translate(140, 55)" filter="url(#glow)">
+    <!-- Back hemisphere dots (dimmer, smaller) -->
+    <g fill="#0e7490" opacity="0.35">
+      <circle cx="-42" cy="-18" r="2.2"/>
+      <circle cx="-28" cy="-28" r="1.8"/>
+      <circle cx="0" cy="-32" r="2"/>
+      <circle cx="28" cy="-28" r="1.8"/>
+      <circle cx="42" cy="-18" r="2.2"/>
+      <circle cx="-48" cy="0" r="1.8"/>
+      <circle cx="48" cy="0" r="1.8"/>
+      <circle cx="-42" cy="18" r="2"/>
+      <circle cx="-28" cy="28" r="1.5"/>
+      <circle cx="0" cy="32" r="1.8"/>
+      <circle cx="28" cy="28" r="1.5"/>
+      <circle cx="42" cy="18" r="2"/>
+    </g>
+    <!-- Middle latitude dots -->
+    <g fill="url(#dotGrad)" opacity="0.7">
+      <circle cx="-35" cy="-12" r="2.5"/>
+      <circle cx="-18" cy="-22" r="2.2"/>
+      <circle cx="0" cy="-26" r="2.8"/>
+      <circle cx="18" cy="-22" r="2.2"/>
+      <circle cx="35" cy="-12" r="2.5"/>
+      <circle cx="-40" cy="4" r="2.8"/>
+      <circle cx="40" cy="4" r="2.8"/>
+      <circle cx="-35" cy="20" r="2.5"/>
+      <circle cx="-18" cy="28" r="2.2"/>
+      <circle cx="0" cy="32" r="2.8"/>
+      <circle cx="18" cy="28" r="2.2"/>
+      <circle cx="35" cy="20" r="2.5"/>
+    </g>
+    <!-- Front hemisphere dots (brightest, largest) -->
+    <g fill="#22d3ee" opacity="1">
+      <circle cx="-22" cy="-6" r="3.2"/>
+      <circle cx="0" cy="-14" r="4"/>
+      <circle cx="22" cy="-6" r="3.2"/>
+      <circle cx="-28" cy="10" r="3"/>
+      <circle cx="0" cy="16" r="3.8"/>
+      <circle cx="28" cy="10" r="3"/>
+    </g>
+    <!-- Core highlight -->
+    <circle cx="0" cy="-2" r="6" fill="none" stroke="#22d3ee" stroke-width="0.5" opacity="0.2"/>
   </g>
 
-  <!-- Globe dots -->
-  <g fill="#0ea5e9" filter="url(#glow)">
-    <!-- Latitude dots -->
-    <circle cx="55" cy="34" r="2"/>
-    <circle cx="35" cy="44" r="1.5"/>
-    <circle cx="75" cy="44" r="1.5"/>
-    <circle cx="30" cy="54" r="2"/>
-    <circle cx="80" cy="54" r="2"/>
-    <circle cx="35" cy="66" r="1.5"/>
-    <circle cx="75" cy="66" r="1.5"/>
-    <circle cx="55" cy="86" r="2"/>
-    <circle cx="42" cy="38" r="1"/>
-    <circle cx="68" cy="38" r="1"/>
-    <circle cx="40" cy="72" r="1"/>
-    <circle cx="70" cy="72" r="1"/>
+  <!-- Orbital arcs (two tapered crescents) -->
+  <g fill="none" stroke="url(#arcGrad)" filter="url(#arcGlow)">
+    <!-- Upper arc - sweeps across front -->
+    <path d="M50 45 Q140 10 230 45" 
+          stroke-width="2.5" 
+          stroke-linecap="round" 
+          opacity="0.95"/>
+    <!-- Lower arc - sweeps under bottom -->
+    <path d="M230 90 Q140 125 50 90" 
+          stroke-width="2" 
+          stroke-linecap="round" 
+          opacity="0.75"/>
   </g>
-
-  <!-- Sweeping arcs (orbital rings) -->
-  <g fill="none" stroke="url(#arcGrad)" stroke-width="1.8" filter="url(#arcGlow)">
-    <!-- First arc - upper sweep -->
-    <path d="M20 50 Q55 20 90 50" stroke-dasharray="8 4" opacity="0.9"/>
-    <!-- Second arc - lower sweep -->
-    <path d="M90 70 Q55 100 20 70" stroke-dasharray="8 4" opacity="0.7"/>
-    <!-- Third arc - diagonal -->
-    <path d="M30 80 Q55 45 80 40" stroke-width="1.2" opacity="0.5"/>
-  </g>
-
-  <!-- Central bright core -->
-  <circle cx="55" cy="60" r="5" fill="#22d3ee" filter="url(#glow)" opacity="0.9"/>
 
   <!-- Text: SPIROTECH IT -->
-  <text x="120" y="52" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-        font-weight="700" font-size="28" fill="url(#textGrad)" letter-spacing="0.5px"
+  <text x="140" y="120" text-anchor="middle" 
+        font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+        font-weight="800" font-size="26" 
+        fill="url(#textGrad)" letter-spacing="0.8px"
         filter="url(#glow)">SPIROTECH IT</text>
 
   <!-- Text: SOLUTIONS -->
-  <text x="120" y="80" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-        font-weight="500" font-size="14" fill="#ffffff" letter-spacing="3px"
-        opacity="0.9">SOLUTIONS</text>
+  <text x="140" y="144" text-anchor="middle"
+        font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+        font-weight="400" font-size="12" 
+        fill="#ffffff" letter-spacing="5px"
+        opacity="0.95">SOLUTIONS</text>
 </svg>
